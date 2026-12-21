@@ -17,7 +17,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
-    if: github.repository == 'AlonHarmon/onyx' && github.ref == 'refs/heads/main' && !inputs.build
+    if: >-
+      (github.repository == 'AlonHarmon/onyx' || github.repository == 'AlonHarmon/onyx-adjusted') &&
+      github.ref == 'refs/heads/main' &&
+      !inputs.build
     runs-on: ubuntu-latest
     timeout-minutes: 25
     outputs:
@@ -60,7 +63,7 @@ jobs:
     needs: sync
     if: >-
       always() &&
-      github.repository == 'AlonHarmon/onyx' &&
+      (github.repository == 'AlonHarmon/onyx' || github.repository == 'AlonHarmon/onyx-adjusted') &&
       (
         (github.event_name == 'push' && needs.sync.result == 'success') ||
         (needs.sync.result == 'success' && needs.sync.outputs.changed == 'true') ||
