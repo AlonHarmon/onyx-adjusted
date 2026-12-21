@@ -44,7 +44,12 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git fetch --no-tags https://github.com/onyx-dot-app/onyx.git main
-          git merge --no-edit FETCH_HEAD
+          base_revision="$(git rev-parse HEAD)"
+          if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
+            git merge --no-edit --no-commit FETCH_HEAD
+            git restore --source="$base_revision" --staged --worktree .github/workflows
+            git commit --no-edit
+          fi
           for f in backend/Dockerfile backend/Dockerfile.model_server web/Dockerfile deployment/docker_compose/docker-compose.yml; do test -s "$f"; done
           grep -Eiq '^FROM .* AS runtime' backend/Dockerfile
           revision="$(git rev-parse HEAD)"
