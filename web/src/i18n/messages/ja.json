@@ -96,10 +96,14 @@
   "mcpOAuth": {
     "consent": {
       "title": "Onyx に接続",
-      "request": "{clientName} に Onyx の検索を許可しますか？",
+      "request": "未確認のアプリ {clientName} に Onyx の検索を許可しますか？",
+      "unverifiedTitle": "このアプリは Onyx によって確認されていません",
+      "unverifiedDescription": "この接続を自分で開始した場合にのみ許可してください。",
+      "sendsAccessTo": "アクセスの送信先: {host}",
+      "nameFromApp": "この名前はアプリ自身が付けたものです。",
+      "nameFromHost": "アプリ名の提供元: {host}",
       "account": "ログイン中: {email}",
       "workspace": "ワークスペース: {workspaceName}",
-      "appAddress": "アプリのアドレス: {origin}",
       "access": "アクセス可能なドキュメントの検索結果を読み取ります。ウェブ検索を使用し、ウェブページを開きます。チャット履歴を読み取ります。新しいチャットでスキルを実行します。",
       "allow": "アクセスを許可",
       "deny": "拒否",
@@ -120,6 +124,7 @@
       "empty": "接続済みアプリはありません。",
       "loading": "接続済みアプリを読み込み中...",
       "expires": "有効期限: {date}",
+      "sendsAccessTo": "アクセスの送信先: {host}",
       "disconnect": "接続を解除",
       "disconnectAriaLabel": "{clientName} の接続を解除",
       "pending": "接続を解除中...",
@@ -175,35 +180,6 @@
     }
   },
   "actions": {
-    "actionButtons": {
-      "authenticateButton": {
-        "ariaLabel": "{serverName}の認証を設定",
-        "label": "認証を設定"
-      },
-      "deleteButton": {
-        "ariaLabel": "{serverName} サーバーを削除",
-        "tooltip": "サーバーを削除"
-      },
-      "disconnectButton": {
-        "ariaLabel": "{serverName} サーバーを切断",
-        "tooltip": "サーバーを切断"
-      },
-      "fetchingTools": {
-        "label": "ツールを取得中..."
-      },
-      "manageButton": {
-        "ariaLabel": "{serverName} サーバーを管理",
-        "tooltip": "サーバーを管理"
-      },
-      "reconnectButton": {
-        "ariaLabel": "{serverName} に再接続",
-        "label": "再接続"
-      },
-      "viewToolsButton": {
-        "ariaLabel": "{serverName} のツールを表示",
-        "label": "{count, plural, one {# 個のツールを表示} other {# 個のツールを表示}}"
-      }
-    },
     "actionCard": {
       "card": {
         "ariaLabel": "{title} アクションカード"
@@ -391,20 +367,6 @@
     },
     "placeholders": {
       "oauthScope": "https://www.googleapis.com/auth/logging.read"
-    },
-    "mcpSetup": {
-      "contactingServer": "サーバーに接続中",
-      "detectingAuthentication": "認証方式を検出中",
-      "stageWaiting": "待機中",
-      "progress": "設定の進行状況",
-      "serverStep": "サーバー",
-      "connectionStep": "接続",
-      "detectedTransport": "トランスポート: {transport}",
-      "authenticationUndetected": "次のページで認証方法を選択してください。",
-      "details": "詳細",
-      "serverDetails": "サーバーの詳細",
-      "authentication": "認証",
-      "back": "戻る"
     }
   },
   "admin": {
@@ -644,6 +606,9 @@
         },
         "youtrack": {
           "description": "課題管理とプロジェクト管理"
+        },
+        "dealcloud": {
+          "description": "案件、企業、連絡先"
         },
         "canvas": {
           "description": "コース、ページ、お知らせ"
@@ -997,17 +962,10 @@
         }
       },
       "checkout": {
-        "adjustPlan": {
-          "label": "プランを調整"
-        },
         "annual": {
           "label": "年額"
         },
-        "annualBadge": {
-          "label": "20% お得"
-        },
         "billingCycle": {
-          "description": "1 か月の無料トライアル終了後",
           "title": "請求サイクル"
         },
         "continueToPayment": {
@@ -1022,21 +980,15 @@
         "monthly": {
           "label": "月額"
         },
-        "perSeatMonth": {
-          "label": "シートあたり/月"
-        },
         "plan": {
-          "title": "Business"
-        },
-        "price": {
-          "label": "${price}"
+          "title": "Enterprise プランを更新"
         },
         "seats": {
           "description": "{count, plural, one {現在のユーザーと Slack アカウントには、最低 #シートが必要です。} other {現在のユーザーと Slack アカウントには、最低 #シートが必要です。}}",
           "title": "シート数"
         },
-        "trialBilling": {
-          "text": "1 か月の無料トライアルの終了後、<value>{date}</value> に請求されます。"
+        "cancel": {
+          "label": "キャンセル"
         }
       },
       "downgrade": {
@@ -1099,6 +1051,9 @@
         },
         "viewPlans": {
           "title": "プランを表示"
+        },
+        "renewPlan": {
+          "title": "プランを更新"
         }
       },
       "info": {
@@ -1213,24 +1168,6 @@
         }
       },
       "plans": {
-        "business": {
-          "button": {
-            "label": "Business プランを購入"
-          },
-          "description": "年払いの場合のシートあたり月額\n月払いの場合はシートあたり $25",
-          "features": {
-            "apiKeys": "サービスアカウントの API キー",
-            "documentPermissions": "ドキュメント権限の継承",
-            "encryption": "シークレットの暗号化",
-            "queryHistory": "クエリ履歴と使用状況ダッシュボード",
-            "rbac": "ロールベースアクセス制御 (RBAC)",
-            "selfHosting": "セルフホスティング (オプション)",
-            "theming": "カスタムテーマ"
-          },
-          "featuresPrefix": "チームのための AI で、より多くの業務を進められます。",
-          "pricing": "$20",
-          "title": "Business"
-        },
         "card": {
           "ariaLabel": "{plan} プランのカード"
         },
@@ -1250,13 +1187,17 @@
             "scim": "SCIM / グループ同期",
             "support": "エンタープライズ SLA と優先サポート",
             "usageLimits": "設定可能な使用量の上限",
-            "whiteLabeling": "完全なホワイトラベル対応"
+            "whiteLabeling": "完全なホワイトラベル対応",
+            "apiKeys": "サービスアカウントの API キー",
+            "documentPermissions": "ドキュメント権限の継承",
+            "encryption": "シークレットの暗号化",
+            "queryHistory": "クエリ履歴と使用状況ダッシュボード",
+            "rbac": "ロールベースアクセス制御 (RBAC)",
+            "selfHosting": "セルフホスティング (オプション)",
+            "theming": "カスタムテーマ"
           },
-          "featuresPrefix": "Business プランのすべての機能に加えて：",
+          "featuresPrefix": "チームのための AI で、より多くの業務を進められます。",
           "title": "Enterprise"
-        },
-        "includedInPlan": {
-          "label": "現在のプランに含まれています"
         }
       },
       "seats": {
@@ -1303,9 +1244,6 @@
         }
       },
       "subscription": {
-        "businessPlan": {
-          "name": "Business プラン"
-        },
         "connectToStripe": {
           "label": "Stripe に接続"
         },
@@ -1333,6 +1271,9 @@
         "syncing": {
           "label": "同期しています..."
         },
+        "trial": {
+          "subtitle": "無料トライアル"
+        },
         "trialDays": {
           "subtitle": "トライアルはあと {days} 日で終了します。{date} にお支払いが必要です"
         },
@@ -1342,23 +1283,22 @@
         "trialTomorrow": {
           "subtitle": "トライアルは明日終了します。{date} にお支払いが必要です"
         },
-        "upgradeNow": {
-          "label": "今すぐアップグレード"
-        },
-        "upgrading": {
-          "label": "アップグレードしています..."
-        },
         "validUntil": {
           "subtitle": "{date} まで有効"
         },
         "viewPlanDetails": {
           "label": "プランの詳細を表示"
+        },
+        "renewPlan": {
+          "label": "プランを更新"
+        },
+        "trialEnds": {
+          "subtitle": "トライアルは {date} に終了します"
         }
       },
       "toasts": {
-        "endTrialFailed": "トライアルの終了に失敗しました",
         "licenseSyncFailed": "ライセンスの同期に失敗しました",
-        "paymentMethodRequired": "先にお支払い方法を追加してから、もう一度アップグレードしてください。",
+        "portalFailed": "請求ポータルを開けませんでした",
         "syncLicenseFailed": "ライセンスの同期に失敗しました"
       }
     },
@@ -1694,8 +1634,7 @@
         "reIndex": {
           "tooltip": {
             "indexing": "インデックス作成の実行中は再インデックスできません",
-            "invalid": "再インデックスの前にコネクターの設定を修正してください",
-            "paused": "再インデックスの前にコネクターを再開してください"
+            "invalid": "再インデックスの前にコネクターの設定を修正してください"
           }
         },
         "toggleStatus": {
@@ -2422,12 +2361,6 @@
         "connectWithTab": {
           "label": "OAuth"
         },
-        "createCredentialButton": {
-          "label": "新規作成"
-        },
-        "credentialModal": {
-          "title": "{source} の認証情報を作成"
-        },
         "credentialsLoadFailed": {
           "description": "現在、認証情報を設定できません。ページを再読み込みするか、後でもう一度お試しください。",
           "title": "認証情報を読み込めませんでした"
@@ -2457,14 +2390,8 @@
         "newAccountButton": {
           "label": "新しい {source} アカウント"
         },
-        "oauthRedirectFailed": {
-          "message": "{source} でのサインイン画面にリダイレクトできませんでした。もう一度お試しください。"
-        },
         "oauthStartFailed": {
           "toast": "OAuth を開始できません"
-        },
-        "oauthUrlFailed": {
-          "toast": "OAuth URL を取得できませんでした"
         },
         "retryButton": {
           "label": "再試行"
@@ -2974,6 +2901,19 @@
             "projects": {
               "label": "プロジェクト",
               "description": "インデックスするプロジェクトの短縮名 (例: ABC)。空欄にすると、トークンが読み取れるすべてのプロジェクトをインデックスします。"
+            }
+          }
+        },
+        "dealcloud": {
+          "description": "DealCloud コネクターを設定",
+          "fields": {
+            "base_url": {
+              "label": "DealCloud サイトの URL",
+              "description": "DealCloud サイトのアドレス (例: https://example.dealcloud.com)。"
+            },
+            "entry_types": {
+              "label": "オブジェクト",
+              "description": "インデックスするオブジェクトの API 名 (例: Company、Deal)。空欄にすると、API ユーザーが読み取れるすべてのオブジェクト (Attachment を除く) をインデックスします。"
             }
           }
         },
@@ -3690,6 +3630,10 @@
             "grant_end_users": {
               "label": "エンドユーザーにアクセスを付与",
               "description": "権限同期の際、内部メモのないチケットへのアクセスをエンドユーザー（リクエスター、CC、チケットを共有する組織のメンバー）にも付与します。そのため同期のたびに対象チケットのコメントをすべて読み込み、大規模なアカウントでは同期が大幅に遅くなります。オフの場合、チケットにアクセスできるのはエージェントと管理者のみです。"
+            },
+            "permission_email_domains": {
+              "label": "権限のメールドメイン",
+              "description": "権限同期では、メールアドレスがこれらのドメイン（例: `acme.com`）のいずれかに属する Zendesk ユーザーにのみアクセス権を付与します。Zendesk アカウントに Onyx を使う人よりはるかに多くのユーザー（顧客など）がいる場合に使用します。空欄にするとすべてのユーザーにアクセス権を付与します。"
             }
           }
         },
@@ -4213,6 +4157,7 @@
         "secretAccessKey": "{source} シークレットアクセスキー",
         "accountId": "{source} アカウント ID",
         "apiToken": "API トークン",
+        "apiKey": "{source} API キー",
         "clientId": "{source} クライアント ID",
         "clientSecret": "{source} クライアントシークレット",
         "clientToken": "{source} クライアントトークン",
@@ -4272,6 +4217,7 @@
         "jiraUserEmail": "Jira Cloud では必須です。",
         "lumappsServiceUser": "代理でインデックスを作成するユーザーです。",
         "youtrackToken": "インデックスするすべてのプロジェクトを読み取れる YouTrack ユーザーの永久トークン。YouTrack プロフィールの「アカウントのセキュリティ」で作成します。",
+        "dealcloudApiKey": "インデックスするすべてのオブジェクトを読み取れる DealCloud ユーザーの API キー。ユーザーの DealCloud プロフィールの「API Key」で有効にしてコピーします。ユーザーのグループには API 機能が必要です。",
         "azureDatalakeAccountKey": "Azure portal でストレージアカウントを開き、[セキュリティとネットワーク]、[アクセスキー] の順に開きます。",
         "smbDomain": "任意。Active Directory ドメインの NetBIOS 名または DNS 名。ファイルサーバーのローカルアカウントの場合は空のままにします。",
         "smbKerberosRealm": "Active Directory ドメインの DNS 名（大文字）。例: CORP.EXAMPLE.COM。",
@@ -6666,8 +6612,6 @@
         "toasts": {
           "providerEnableFailed": "プロバイダーを有効にできませんでした：{message}",
           "providerUpdateFailed": "プロバイダーを更新できませんでした：{message}",
-          "testApiKeyFailed": "API キーのテスト中にエラーが発生しました。",
-          "testCustomProviderFailed": "カスタムプロバイダーのテスト中にエラーが発生しました。",
           "testProviderFailed": "プロバイダーのテスト中にエラーが発生しました。"
         },
         "validation": {
@@ -7205,6 +7149,13 @@
     },
     "scim": {
       "card": {
+        "baseUrl": {
+          "copy": {
+            "tooltip": "SCIM ベース URL をコピー"
+          },
+          "description": "この URL を ID プロバイダーの SCIM 設定に入力します。",
+          "title": "SCIM ベース URL"
+        },
         "connected": {
           "label": "接続済み"
         },
@@ -7816,10 +7767,6 @@
         "deleteFailedWithDetail": "API キーの削除に失敗しました: {detail}",
         "regenerateFailed": "API キーの再生成に失敗しました。",
         "regenerateFailedWithDetail": "API キーの再生成に失敗しました: {detail}"
-      },
-      "trialNotice": {
-        "description": "トライアルアカウントには API キーへのアクセスが含まれません。この機能を利用するには有料プランをご購入ください。",
-        "title": "API キーを作成するには有料プランにアップグレードしてください。"
       }
     },
     "shared": {
@@ -8248,7 +8195,7 @@
         "button": {
           "label": "プロバイダーを追加"
         },
-        "gatedTooltip": "複数の SSO プロバイダーを有効にできるのは、Business プランまたは Enterprise プランです。"
+        "gatedTooltip": "複数の SSO プロバイダーを有効にできるのは、Enterprise プランです。"
       },
       "copyRedirectUri": {
         "tooltip": "リダイレクト URI をコピー"
@@ -8732,10 +8679,7 @@
         "label": "ログインページのサブタイトル"
       },
       "logo": {
-        "label": "アプリケーションのロゴ",
-        "updateButton": {
-          "label": "更新"
-        }
+        "label": "アプリケーションのロゴ"
       },
       "logoStyle": {
         "both": {
@@ -9443,6 +9387,10 @@
           "title": "Web 検索を設定するには、検索エンジンを接続してください。"
         },
         "description": "Web 検索結果の URL、スニペット、メタデータに使用する外部検索エンジン API です。",
+        "googlePseShutdown": {
+          "description": "Google PSE が使用する API は Google により提供が終了します。別の検索エンジンを接続し、デフォルトに設定してください。Serper も Google の検索結果を返します。",
+          "title": "Google PSE は 2027 年 1 月 1 日に利用できなくなります"
+        },
         "selectPrompt": {
           "title": "Web 検索を有効にするには、検索エンジンを選択してください。"
         },
@@ -9523,7 +9471,7 @@
           "description": "オフにすると、すべてのゲートウェイエンドポイントがリクエストを拒否し、既存のトークンは動作しなくなり、トークン選択からゲートウェイスコープが非表示になります。"
         }
       },
-      "tierTooltip": "LLM ゲートウェイには Business プランまたは Enterprise プランが必要です。",
+      "tierTooltip": "LLM ゲートウェイには Enterprise プランが必要です。",
       "scopeNote": {
         "title": "各ユーザーは設定 → サードパーティアクセス → LLM ゲートウェイで独自のトークンと接続情報を設定します。"
       },
@@ -10498,7 +10446,9 @@
       "bulk": {
         "deleteTitle": "{count, plural, other {# 件の連携を削除しますか？}}",
         "deleted": "{count, plural, other {# 件の連携を削除しました}}",
-        "deleteFailure": "{count, plural, other {# 件の連携を削除できませんでした}}"
+        "deleteFailure": "{count, plural, other {# 件の連携を削除できませんでした}}",
+        "accessSaved": "{count, plural, other {# 件の連携のアクセスを変更しました}}",
+        "accessFailure": "{count, plural, other {# 件の連携のアクセスを変更できませんでした}}"
       },
       "select": "{name} を選択",
       "selectReason": {
@@ -10510,26 +10460,19 @@
         "title": "アクセス",
         "description": "組織内でこの連携を接続できるユーザー。",
         "select": "{name} のアクセス",
+        "everyoneLevel": "全員",
         "saved": "{name} のアクセスを保存しました。",
         "saveFailed": "アクセスを保存できませんでした。",
         "off": "追加したグループとユーザーだけが接続できます。",
         "available": "メンバーは接続できます。",
         "required": "各メンバーはチャットを使う前に接続する必要があります。",
         "needsSetup": "先にセットアップを完了してください。",
-        "everyone": "アクセス",
+        "add": "ユーザーとグループを追加",
         "groups": {
-          "title": "グループ",
-          "description": "各グループは上のアクセス設定に従います。グループに独自の設定を指定すると、そのメンバーに対するインテグレーションの利用範囲を広げたり狭めたりできます。",
-          "empty": "グループの設定はありません。",
-          "add": "グループを追加",
-          "item": "{name} · {setting}",
           "select": "{name} の設定"
         },
         "users": {
-          "title": "ユーザー",
-          "description": "ここで追加したユーザーはいつでも接続できます。",
-          "empty": "ユーザーはいません。",
-          "add": "ユーザーを追加"
+          "select": "{name} の設定"
         },
         "summary": "{state}{groups, plural, =0 {} other { · グループ設定 # 件}}{users, plural, =0 {} other { · ユーザー # 人}}",
         "edit": "アクセスを編集",
@@ -10728,46 +10671,56 @@
         "runningCount": "{running} / {concurrency}",
         "runningTask": "{task} · {age}",
         "reserved": "{count} 件を受け取り済み、未開始"
-      }
-    },
-    "sandboxStatus": {
-      "page": {
-        "description": "チャットのサンドボックスツールが実行される場所と、チャットでツールを使えない理由を表示します。",
+      },
+      "sandbox": {
+        "title": "チャットのサンドボックス",
         "loadFailed": "サンドボックスの状態を読み込めません。",
         "refreshFailed": "サンドボックスの状態を更新できません",
-        "refreshFailedDescription": "最後に読み取った状態を表示しています。20 秒ごとに再試行します。"
-      },
-      "summary": {
-        "toolsOffered": "チャットのサンドボックスツールはオンです",
-        "toolsOff": "チャットのサンドボックスツールはオフです",
-        "toolsOfferedDescription": "1 つ以上のサンドボックスノードが稼働中で、サンドボックステンプレートがあります。",
-        "runtime": "ランタイム: {runtime}",
-        "template": "テンプレート: {template}",
-        "noTemplate": "テンプレート: 未設定",
-        "toolsOfferedAlwaysDescription": "ランタイムが firecracker のため、チャットは常にツールを使えます。対応するノードがない場合、サンドボックスは起動しません。"
-      },
-      "reasons": {
-        "runtimeWithoutFirecracker": "サンドボックスランタイムが Firecracker ではありません。KVM ノードがあるクラスタでランタイムを auto または firecracker に設定してください。",
-        "templateNotConfigured": "サンドボックステンプレートが設定されていません (SANDBOX_FC_TEMPLATE)。",
-        "noRegisteredNode": "登録済みのサンドボックスノードがありません。ラベル onyx.app/kvm=true を付けた KVM ノードを追加してください。",
-        "noLiveNodeWithTemplate": "サンドボックステンプレートを持つ稼働中のノードがありません。ホストエージェントの Pod とそのレポートを確認してください。",
-        "nodeStateUnreadable": "サンドボックスノードの状態を読み取れません。"
-      },
-      "nodes": {
-        "title": "ノード",
-        "empty": "登録済みのサンドボックスノードがありません。",
-        "live": "稼働中",
-        "stale": "レポートなし",
-        "draining": "ドレイン中",
-        "hasTemplate": "テンプレート準備完了",
-        "noTemplate": "テンプレートなし",
-        "neverReported": "まだレポートがありません",
-        "lastReport": "最終レポート: {seconds, plural, other {# 秒}}前",
-        "agentVersion": "エージェントのバージョン: {version}",
-        "vms": "{count, plural, other {# 台の VM}}",
-        "vmsOfCap": "{count, plural, other {# 台の VM}} / {cap}",
-        "templates": "テンプレート: {templates}",
-        "noTemplates": "テンプレートなし"
+        "refreshFailedDescription": "最後に読み取った状態を表示しています。20 秒ごとに再試行します。",
+        "summary": {
+          "status": "サンドボックスの状態",
+          "toolsOn": "ツール利用可能",
+          "toolsOff": "ツールはオフ",
+          "firecrackerDescription": "1 つ以上のサンドボックスノードが稼働中で、サンドボックステンプレートがあります。",
+          "firecrackerAlwaysDescription": "ランタイムが firecracker のため、チャットは常にツールを使えます。対応するノードがない場合、サンドボックスは起動しません。",
+          "containerDescription": "新しいサンドボックスはクラスター内のコンテナーとして実行されます。",
+          "template": "テンプレート: {template}",
+          "noTemplate": "テンプレート: 未設定",
+          "runtime": "ランタイム",
+          "backend": "サンドボックスのバックエンド",
+          "backendFirecracker": "Firecracker VM",
+          "backendContainer": "コンテナー",
+          "backendNone": "なし",
+          "liveNodes": "稼働中のノード",
+          "ofTotal": "/ {total}",
+          "vms": "稼働中のノードの VM",
+          "vmsUnreported": "{count, plural, other {# 台のノードが未報告}}"
+        },
+        "reasons": {
+          "runtimeWithoutFirecracker": "サンドボックスランタイムが Firecracker ではありません。KVM ノードがあるクラスタでランタイムを auto または firecracker に設定してください。",
+          "templateNotConfigured": "サンドボックステンプレートが設定されていません (SANDBOX_FC_TEMPLATE)。",
+          "noRegisteredNode": "登録済みのサンドボックスノードがありません。ラベル onyx.app/kvm=true を付けた KVM ノードを追加してください。",
+          "noLiveNodeWithTemplate": "サンドボックステンプレートを持つ稼働中のノードがありません。ホストエージェントの Pod とそのレポートを確認してください。",
+          "nodeStateUnreadable": "サンドボックスノードの状態を読み取れません。",
+          "nodesDraining": "テンプレートを持つ稼働中のサンドボックスノードはすべてドレイン中です。ドレイン中のノードは新しいサンドボックスを受け付けません。"
+        },
+        "nodes": {
+          "title": "サンドボックスノード",
+          "empty": "登録済みのサンドボックスノードがありません。",
+          "vms": "VM",
+          "lastReport": "最終レポート",
+          "copyName": "ノード名をコピー ({name})",
+          "live": "稼働中",
+          "stale": "レポートなし",
+          "draining": "ドレイン中",
+          "hasTemplate": "テンプレート準備完了",
+          "noTemplate": "テンプレートなし",
+          "neverReported": "まだレポートがありません",
+          "agentVersion": "エージェントのバージョン: {version}",
+          "ofCap": "/ {cap}",
+          "templates": "テンプレート: {templates}",
+          "noTemplates": "テンプレートなし"
+        }
       }
     },
     "skillPublishing": {
@@ -11195,9 +11148,6 @@
             "label": "オーナー"
           }
         },
-        "publicPermissionMenu": {
-          "ariaLabel": "組織の権限を変更"
-        },
         "row": {
           "updateAccess": {
             "ariaLabel": "{name} のアクセス権を更新"
@@ -11229,6 +11179,13 @@
         },
         "ownerOption": {
           "disabledTooltip": "オーナーの共有は解除できません。"
+        },
+        "scopeDescription": {
+          "private": "アクセス権のあるユーザーだけが使用できます。",
+          "public": "組織の全員がこのエージェントを使用できます。"
+        },
+        "organizationAccess": {
+          "title": "組織の全員"
         }
       },
       "viewer": {
@@ -11690,7 +11647,7 @@
       },
       "longTerm": {
         "company": {
-          "description": "BusinessまたはEnterprise、お問い合わせください",
+          "description": "Enterprise、お問い合わせください",
           "title": "会社でOnyxを使う"
         },
         "compare": {
@@ -12293,6 +12250,9 @@
         },
         "approvalExpired": {
           "text": "承認リクエストに期限内に応答がなかったため、スケジュール実行は停止しました。"
+        },
+        "contextCompacted": {
+          "text": "コンテキストを圧縮しました"
         }
       },
       "callout": {
@@ -13425,14 +13385,8 @@
           "groupSuggestion": {
             "description": "グループ"
           },
-          "permissionMenu": {
-            "ariaLabel": "設定する権限を選択"
-          },
           "searchInput": {
             "placeholder": "ユーザー、グループ、アカウントを追加"
-          },
-          "sharedTag": {
-            "label": "共有済み"
           }
         },
         "cancelButton": {
@@ -13505,6 +13459,9 @@
           "trailingButton": {
             "tooltip": "所有権を譲渡"
           }
+        },
+        "generalAccess": {
+          "title": "一般アクセス"
         }
       },
       "unsavedChanges": {
@@ -14346,9 +14303,9 @@
       },
       "paymentReminder": {
         "billingButton": {
-          "label": "請求情報を更新"
+          "label": "プランと請求を表示"
         },
-        "text": "**警告:** トライアル期間の終了まで 5 日を切りましたが、支払い方法が追加されていません。"
+        "text": "**警告:** トライアル期間の終了まで 5 日を切りました。ワークスペースを継続するには営業担当にお問い合わせください。"
       }
     },
     "agentAvatar": {
@@ -14456,17 +14413,8 @@
       }
     },
     "documentDisplay": {
-      "contextDocs": {
-        "text": "{count, plural, one {#件のコンテキストドキュメント} other {#件のコンテキストドキュメント}}"
-      },
       "openDocument": {
         "ariaLabel": "ドキュメントを開く: {title}"
-      },
-      "question": {
-        "title": "質問"
-      },
-      "subqueries": {
-        "text": "{count, plural, one {#件のサブクエリ} other {#件のサブクエリ}}"
       },
       "updated": {
         "text": "更新日: {date}"
@@ -14497,7 +14445,7 @@
     "errorPages": {
       "accessRestricted": {
         "billingAdminHint": {
-          "text": "管理者の場合は、<billingLink>管理者請求</billingLink>ページでライセンスを{hadLicense, select, true {更新} other {有効化}}するか、Stripe経由で登録するか、請求に関するサポートは<supportLink>support@onyx.app</supportLink>までお問い合わせください。"
+          "text": "管理者の場合は、<billingLink>管理者請求</billingLink>ページでライセンスを{hadLicense, select, true {更新} other {有効化}}するか、営業チームに連絡してライセンスを取得するか、請求に関するサポートは<supportLink>support@onyx.app</supportLink>までお問い合わせください。"
         },
         "downgradeButton": {
           "label": "Community にダウングレード"
@@ -14544,6 +14492,15 @@
         },
         "updatePayment": {
           "description": "アクセスを回復して{appName}の強力な機能を引き続きご利用いただくには、お支払い情報を更新してください。"
+        },
+        "contactSalesButton": {
+          "label": "営業担当に問い合わせ"
+        },
+        "contactAdmin": {
+          "description": "{appName}へのアクセスを復旧するには、ワークスペースの管理者にお問い合わせください。"
+        },
+        "contactSales": {
+          "description": "{appName}を引き続きご利用いただくには、営業チームに連絡してサブスクリプションを設定してください。"
         }
       },
       "configError": {
@@ -14846,10 +14803,6 @@
       "free": {
         "title": "無料プラン"
       },
-      "business": {
-        "title": "ビジネスプラン",
-        "tooltip": "この機能は [Onyx の Business 版または Enterprise 版](/admin/billing) でのみ利用できます。"
-      },
       "enterprise": {
         "title": "エンタープライズプラン",
         "tooltip": "この機能は [Onyx の Enterprise 版](/admin/billing) でのみ利用できます。"
@@ -14981,7 +14934,6 @@
       "url": "https://",
       "azure": {
         "endpoint": "https://risosu-mei.services.ai.azure.com",
-        "imageGenerationsUrl": "https://risosu-mei.cognitiveservices.azure.com/openai/deployments/dipuroi-mei/images/generations?api-version=2025-01-01-preview",
         "embeddingsUrl": "https://risosu_mei.openai.azure.com/openai/v1/embeddings",
         "speechEndpoint": "https://risosu_rijon.tts.speech.microsoft.com/"
       },
@@ -14997,8 +14949,7 @@
         "apiBase": "http://localhost:8000/v1"
       },
       "vertexAi": {
-        "projectId": "vertex-purojekuto",
-        "location": "global"
+        "projectId": "vertex-purojekuto"
       }
     },
     "languageSelect": {
@@ -15694,11 +15645,25 @@
       "select": "ファイルを選択"
     },
     "inputImage": {
-      "alt": "画像",
-      "dropRejected": "ファイルが拒否されました",
+      "upload": "画像をアップロード",
       "edit": "画像を編集",
+      "editButton": "編集",
+      "replace": "画像を置き換える",
       "remove": "画像を削除",
-      "upload": "画像をアップロード"
+      "options": "画像のオプション",
+      "invalidType": "PNG、JPEG、WebP の画像を選択してください。",
+      "tooLarge": "10 MB 以下の画像を選択してください。",
+      "loadFailed": "画像を開けませんでした。もう一度お試しください。",
+      "saveFailed": "画像を保存できませんでした。もう一度お試しください。",
+      "cropTitle": "画像を切り抜く",
+      "cropDescription": "ドラッグするか矢印キーで位置を調整します。スライダーまたはスクロールでズームします。",
+      "cropArea": "切り抜き範囲",
+      "zoom": "ズーム",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "reset": "リセット",
+      "cancel": "キャンセル",
+      "save": "保存"
     },
     "keyValue": {
       "addLine": "行を追加",
@@ -15885,10 +15850,6 @@
         "copyButton": "トークンをコピー",
         "description": "続行する前にこのトークンを保存してください。再度表示することはできません。",
         "title": "アクセストークン"
-      },
-      "upsell": {
-        "description": "アクセストークンの利用には有効な有料プランが必要です。",
-        "upgradeButton": "プランをアップグレード"
       }
     },
     "appearance": {
@@ -16198,10 +16159,6 @@
         }
       },
       "photo": {
-        "errors": {
-          "tooLarge": "10 MB 以下の画像を選択してください。",
-          "invalidType": "PNG、JPEG、WebP の画像を選択してください。"
-        },
         "description": "PNG、JPEG、WebP（最大 10 MB）。",
         "toasts": {
           "updateFailed": "プロフィール写真を更新できませんでした。もう一度お試しください。"
@@ -16212,40 +16169,6 @@
         },
         "uploadButton": {
           "ariaLabel": "プロフィール写真をアップロード"
-        },
-        "menu": {
-          "label": "プロフィール写真のオプション",
-          "replace": {
-            "label": "写真を置き換える"
-          },
-          "remove": {
-            "label": "削除"
-          }
-        },
-        "cropModal": {
-          "title": "写真を切り抜く",
-          "description": "ドラッグするか矢印キーで位置を調整します。スライダーまたはスクロールでズームします。",
-          "area": {
-            "ariaLabel": "切り抜き範囲"
-          },
-          "zoom": {
-            "ariaLabel": "ズーム"
-          },
-          "zoomIn": {
-            "ariaLabel": "拡大"
-          },
-          "zoomOut": {
-            "ariaLabel": "縮小"
-          },
-          "reset": {
-            "label": "リセット"
-          },
-          "cancel": {
-            "label": "キャンセル"
-          },
-          "save": {
-            "label": "保存"
-          }
         }
       },
       "preferredName": {
@@ -16470,9 +16393,6 @@
         },
         "serviceStatus": {
           "label": "サービスステータス"
-        },
-        "sandboxStatus": {
-          "label": "サンドボックスの状態"
         },
         "aiProviders": {
           "label": "AI プロバイダー"
@@ -16853,9 +16773,9 @@
         },
         "header": {
           "transferTitle": "*{name}* を譲渡",
-          "title": "{name} を共有",
-          "moveTitle": "{name} を組織に移動",
-          "requestTitle": "{name} の組織への追加をリクエスト"
+          "title": "*{name}* を共有",
+          "moveTitle": "*{name}* を組織に移動",
+          "requestTitle": "*{name}* の組織への追加をリクエスト"
         },
         "loading": {
           "message": "共有設定を読み込み中..."
@@ -16900,7 +16820,6 @@
         "accessTitle": "アクセス範囲",
         "peopleTitle": "アクセスできるユーザー",
         "published": {
-          "title": "組織",
           "description": "公開済み。組織内の全員がこのスキルを使用できます。",
           "reviewDescription": "管理者が承認すると、組織の全員がこのスキルを使用できます。",
           "draftDescription": "公開すると、組織内の全員がこのスキルを使用できます。"
@@ -16932,12 +16851,10 @@
           "remove": "{name} を削除",
           "settingOnly": "グループ設定のみ",
           "section": "{name} のインストール",
-          "sameAsEveryone": "全員と同じ"
+          "sameAsEveryone": "全員と同じ",
+          "installSummary": "インストール: {setting}"
         },
         "plugin": {
-          "installation": {
-            "description": "アクセス権を持つすべての人に対するこのプラグインのインストール方法を選択します。"
-          },
           "published": {
             "description": "公開済み。組織の全員がこのプラグインを使用できます。",
             "reviewDescription": "管理者が承認すると、組織の全員がこのプラグインを使用できます。",
@@ -16952,13 +16869,15 @@
           },
           "publishOff": {
             "description": "管理者が組織への公開をオフにしました。このプラグインの公開を管理者に依頼してください。"
+          },
+          "installation": {
+            "description": "アクセス権を持つすべての人に対するこのプラグインのインストール方法を選択します。"
           }
         },
         "groupsLoadFailed": "Onyx がグループを読み込めなかったため、グループの共有を変更できません。",
         "retry": "再試行",
         "publishActionLoadFailed": "Onyx が公開の動作を確認できなかったため、このスキルはまだ公開できません。",
         "groupSharesLocked": "このスキルは管理していないグループと共有されているため、グループの共有を変更できません。組織全体のスキル管理者に依頼してください。",
-        "generalAccessTitle": "一般的なアクセス",
         "privateDescription": "アクセス権を持つユーザーのみが使用できます。",
         "pendingReview": {
           "title": "管理者のレビュー待ち",
@@ -17134,7 +17053,9 @@
       "shareTitle": "{count, plural, one {# 件のスキルのアクセス権を更新} other {# 件のスキルのアクセス権を更新}}",
       "shareDescription": "選択したすべてのスキルに変更を適用します。変更しない設定は現在の値を維持します。",
       "unchanged": "変更しない",
+      "keepDescription": "それぞれ現在のアクセスを維持します。",
       "everyone": "組織内の全員",
+      "everyoneDescription": "適用後、全員が使用できます。",
       "addAccessDescription": "選択したすべてのスキルに、これらのユーザーとグループを追加します。指定したユーザーとグループには選択した権限が設定されます。それ以外のユーザーの現在のアクセス権は変わりません。",
       "apply": "{count, plural, one {# 件のスキルに適用} other {# 件のスキルに適用}}",
       "moreActions": "その他の操作",

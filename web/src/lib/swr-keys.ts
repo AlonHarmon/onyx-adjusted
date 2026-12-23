@@ -90,6 +90,7 @@ export const SWR_KEYS = {
   serviceStatusOpenSearch: "/api/admin/service-status/opensearch",
   serviceStatusSearches: "/api/admin/service-status/opensearch/searches",
   serviceStatusWorkers: "/api/admin/service-status/workers",
+  sandboxStatus: "/api/admin/sandbox/status",
   version: "/api/version",
 
   suggestedQuestions: (agentId: number, seed: number) =>
@@ -170,7 +171,6 @@ export const SWR_KEYS = {
   wellKnownLlmProviders: "/api/admin/llm/built-in/options",
   wellKnownLlmProvider: (providerEndpoint: string) =>
     `/api/admin/llm/built-in/options/${providerEndpoint}`,
-  llmContextualCost: "/api/admin/llm/provider-contextual-cost",
   userUsage: "/api/user/usage",
   costOverrides: "/api/admin/cost-overrides",
   adminUsageExport: "/api/admin/usage/export",

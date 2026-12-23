@@ -96,10 +96,14 @@
   "mcpOAuth": {
     "consent": {
       "title": "Mit Onyx verbinden",
-      "request": "Darf {clientName} Onyx durchsuchen?",
+      "request": "Darf die nicht verifizierte App {clientName} Onyx durchsuchen?",
+      "unverifiedTitle": "Onyx hat diese App nicht verifiziert",
+      "unverifiedDescription": "Erlauben Sie sie nur, wenn Sie diese Verbindung selbst gestartet haben.",
+      "sendsAccessTo": "Sendet den Zugriff an: {host}",
+      "nameFromApp": "Die App hat sich diesen Namen selbst gegeben.",
+      "nameFromHost": "Der App-Name stammt von {host}.",
       "account": "Angemeldet als {email}",
       "workspace": "Arbeitsbereich: {workspaceName}",
-      "appAddress": "App-Adresse: {origin}",
       "access": "Suchergebnisse aus Dokumenten lesen, auf die Sie Zugriff haben. Die Websuche nutzen und Webseiten öffnen. Ihren Chatverlauf lesen. Ihre Skills in neuen Chats ausführen.",
       "allow": "Zugriff erlauben",
       "deny": "Ablehnen",
@@ -120,6 +124,7 @@
       "empty": "Keine verbundenen Apps.",
       "loading": "Verbundene Apps werden geladen...",
       "expires": "Läuft am {date} ab",
+      "sendsAccessTo": "Sendet den Zugriff an: {host}",
       "disconnect": "Trennen",
       "disconnectAriaLabel": "Verbindung zu {clientName} trennen",
       "pending": "Verbindung wird getrennt...",
@@ -175,35 +180,6 @@
     }
   },
   "actions": {
-    "actionButtons": {
-      "authenticateButton": {
-        "ariaLabel": "Authentifizierung für {serverName} einrichten",
-        "label": "Authentifizierung einrichten"
-      },
-      "deleteButton": {
-        "ariaLabel": "Server {serverName} löschen",
-        "tooltip": "Server löschen"
-      },
-      "disconnectButton": {
-        "ariaLabel": "Server {serverName} trennen",
-        "tooltip": "Server trennen"
-      },
-      "fetchingTools": {
-        "label": "Tools werden abgerufen..."
-      },
-      "manageButton": {
-        "ariaLabel": "Server {serverName} verwalten",
-        "tooltip": "Server verwalten"
-      },
-      "reconnectButton": {
-        "ariaLabel": "Erneut mit {serverName} verbinden",
-        "label": "Erneut verbinden"
-      },
-      "viewToolsButton": {
-        "ariaLabel": "Tools für {serverName} anzeigen",
-        "label": "{count, plural, one {# Tool anzeigen} other {# Tools anzeigen}}"
-      }
-    },
     "actionCard": {
       "card": {
         "ariaLabel": "Aktionskarte {title}"
@@ -391,20 +367,6 @@
     },
     "placeholders": {
       "oauthScope": "https://www.googleapis.com/auth/logging.read"
-    },
-    "mcpSetup": {
-      "contactingServer": "Server kontaktieren",
-      "detectingAuthentication": "Authentifizierung erkennen",
-      "stageWaiting": "Warten",
-      "progress": "Einrichtungsfortschritt",
-      "serverStep": "Server",
-      "connectionStep": "Verbindung",
-      "detectedTransport": "Transport: {transport}",
-      "authenticationUndetected": "Wählen Sie die Authentifizierungsmethode auf der nächsten Seite.",
-      "details": "Details",
-      "serverDetails": "Serverdetails",
-      "authentication": "Authentifizierung",
-      "back": "Zurück"
     }
   },
   "admin": {
@@ -644,6 +606,9 @@
         },
         "youtrack": {
           "description": "Issue-Tracker und Projektmanagement"
+        },
+        "dealcloud": {
+          "description": "Deals, Unternehmen und Kontakte"
         },
         "canvas": {
           "description": "Kurse, Seiten und Ankündigungen"
@@ -997,17 +962,10 @@
         }
       },
       "checkout": {
-        "adjustPlan": {
-          "label": "Tarif anpassen"
-        },
         "annual": {
           "label": "Jährlich"
         },
-        "annualBadge": {
-          "label": "20 % sparen"
-        },
         "billingCycle": {
-          "description": "nach Ihrer einmonatigen kostenlosen Testphase",
           "title": "Abrechnungszeitraum"
         },
         "continueToPayment": {
@@ -1022,21 +980,15 @@
         "monthly": {
           "label": "Monatlich"
         },
-        "perSeatMonth": {
-          "label": "pro Platz/Monat"
-        },
         "plan": {
-          "title": "Business"
-        },
-        "price": {
-          "label": "{price} $"
+          "title": "Enterprise-Tarif verlängern"
         },
         "seats": {
           "description": "{count, plural, one {Mindestens # Platz für Ihre aktuellen Benutzer und Slack-Konten erforderlich.} other {Mindestens # Plätze für Ihre aktuellen Benutzer und Slack-Konten erforderlich.}}",
           "title": "Plätze"
         },
-        "trialBilling": {
-          "text": "Ihnen wird am <value>{date}</value> in Rechnung gestellt, nachdem Ihre einmonatige kostenlose Testphase endet."
+        "cancel": {
+          "label": "Abbrechen"
         }
       },
       "downgrade": {
@@ -1099,6 +1051,9 @@
         },
         "viewPlans": {
           "title": "Tarife anzeigen"
+        },
+        "renewPlan": {
+          "title": "Tarif verlängern"
         }
       },
       "info": {
@@ -1213,24 +1168,6 @@
         }
       },
       "plans": {
-        "business": {
-          "button": {
-            "label": "Business-Tarif wählen"
-          },
-          "description": "pro Platz/Monat bei jährlicher Abrechnung\noder 25 $ pro Platz bei monatlicher Abrechnung",
-          "features": {
-            "apiKeys": "API-Schlüssel für Dienstkonten",
-            "documentPermissions": "Dokumentberechtigungen übernehmen",
-            "encryption": "Verschlüsselung von Geheimnissen",
-            "queryHistory": "Abfrageverlauf und Nutzungs-Dashboard",
-            "rbac": "Rollenbasierte Zugriffskontrolle (RBAC)",
-            "selfHosting": "Self-Hosting (optional)",
-            "theming": "Individuelles Design"
-          },
-          "featuresPrefix": "Erledigen Sie mehr mit KI für Ihr Team.",
-          "pricing": "20 $",
-          "title": "Business"
-        },
         "card": {
           "ariaLabel": "Tarifkarte {plan}"
         },
@@ -1250,13 +1187,17 @@
             "scim": "SCIM / Gruppensynchronisierung",
             "support": "Enterprise-SLAs und Priority Support",
             "usageLimits": "Konfigurierbare Nutzungslimits",
-            "whiteLabeling": "Vollständiges White-Labeling"
+            "whiteLabeling": "Vollständiges White-Labeling",
+            "apiKeys": "API-Schlüssel für Dienstkonten",
+            "documentPermissions": "Dokumentberechtigungen übernehmen",
+            "encryption": "Verschlüsselung von Geheimnissen",
+            "queryHistory": "Abfrageverlauf und Nutzungs-Dashboard",
+            "rbac": "Rollenbasierte Zugriffskontrolle (RBAC)",
+            "selfHosting": "Self-Hosting (optional)",
+            "theming": "Individuelles Design"
           },
-          "featuresPrefix": "Alles aus dem Business-Tarif, zusätzlich:",
+          "featuresPrefix": "Erledigen Sie mehr mit KI für Ihr Team.",
           "title": "Enterprise"
-        },
-        "includedInPlan": {
-          "label": "In Ihrem Tarif enthalten"
         }
       },
       "seats": {
@@ -1303,9 +1244,6 @@
         }
       },
       "subscription": {
-        "businessPlan": {
-          "name": "Business-Tarif"
-        },
         "connectToStripe": {
           "label": "Mit Stripe verbinden"
         },
@@ -1333,6 +1271,9 @@
         "syncing": {
           "label": "Wird synchronisiert..."
         },
+        "trial": {
+          "subtitle": "Kostenlose Testphase"
+        },
         "trialDays": {
           "subtitle": "Die Testphase endet in {days} Tagen. Zahlung erforderlich am {date}"
         },
@@ -1342,23 +1283,22 @@
         "trialTomorrow": {
           "subtitle": "Die Testphase endet morgen. Zahlung erforderlich am {date}"
         },
-        "upgradeNow": {
-          "label": "Jetzt upgraden"
-        },
-        "upgrading": {
-          "label": "Upgrade läuft..."
-        },
         "validUntil": {
           "subtitle": "Gültig bis {date}"
         },
         "viewPlanDetails": {
           "label": "Tarifdetails anzeigen"
+        },
+        "renewPlan": {
+          "label": "Tarif verlängern"
+        },
+        "trialEnds": {
+          "subtitle": "Die Testphase endet am {date}"
         }
       },
       "toasts": {
-        "endTrialFailed": "Die Testphase konnte nicht beendet werden",
         "licenseSyncFailed": "Die Lizenzsynchronisierung ist fehlgeschlagen",
-        "paymentMethodRequired": "Fügen Sie zuerst eine Zahlungsmethode hinzu und versuchen Sie das Upgrade dann erneut.",
+        "portalFailed": "Das Abrechnungsportal konnte nicht geöffnet werden",
         "syncLicenseFailed": "Die Lizenz konnte nicht synchronisiert werden"
       }
     },
@@ -1694,8 +1634,7 @@
         "reIndex": {
           "tooltip": {
             "indexing": "Eine Neuindexierung ist nicht möglich, während bereits eine Indexierung läuft",
-            "invalid": "Korrigieren Sie die Konnektorkonfiguration vor der Neuindexierung",
-            "paused": "Setzen Sie den Konnektor vor der Neuindexierung fort"
+            "invalid": "Korrigieren Sie die Konnektorkonfiguration vor der Neuindexierung"
           }
         },
         "toggleStatus": {
@@ -2422,12 +2361,6 @@
         "connectWithTab": {
           "label": "OAuth"
         },
-        "createCredentialButton": {
-          "label": "Neu erstellen"
-        },
-        "credentialModal": {
-          "title": "Anmeldedaten für {source} erstellen"
-        },
         "credentialsLoadFailed": {
           "description": "Anmeldedaten können gerade nicht eingerichtet werden. Laden Sie die Seite neu oder versuchen Sie es später erneut.",
           "title": "Anmeldedaten konnten nicht geladen werden"
@@ -2457,14 +2390,8 @@
         "newAccountButton": {
           "label": "Neues {source}-Konto"
         },
-        "oauthRedirectFailed": {
-          "message": "Wir konnten Sie nicht zur Anmeldung bei {source} weiterleiten. Bitte versuchen Sie es erneut."
-        },
         "oauthStartFailed": {
           "toast": "OAuth kann nicht gestartet werden"
-        },
-        "oauthUrlFailed": {
-          "toast": "Die OAuth-URL konnte nicht abgerufen werden"
         },
         "retryButton": {
           "label": "Erneut versuchen"
@@ -2974,6 +2901,19 @@
             "projects": {
               "label": "Projekte",
               "description": "Kurznamen der zu indexierenden Projekte (z. B. ABC). Leer lassen, um alle Projekte zu indexieren, die das Token lesen kann."
+            }
+          }
+        },
+        "dealcloud": {
+          "description": "DealCloud-Konnektor konfigurieren",
+          "fields": {
+            "base_url": {
+              "label": "DealCloud-Site-URL",
+              "description": "Die Adresse Ihrer DealCloud-Site, z. B. https://example.dealcloud.com."
+            },
+            "entry_types": {
+              "label": "Objekte",
+              "description": "API-Namen der zu indexierenden Objekte (z. B. Company, Deal). Leer lassen, um alle Objekte zu indexieren, die der API-Benutzer lesen kann, außer Attachment."
             }
           }
         },
@@ -3690,6 +3630,10 @@
             "grant_end_users": {
               "label": "Endbenutzern Zugriff gewähren",
               "description": "Gibt Endbenutzern (Anfragenden, CCs und Mitgliedern von Organisationen, die Tickets teilen) bei der Berechtigungssynchronisierung auch Zugriff auf ihre Tickets ohne interne Notizen. Dazu werden bei jeder Synchronisierung die Kommentare jedes dieser Tickets gelesen, was die Synchronisierung bei großen Konten deutlich verlangsamt. Wenn deaktiviert, erhalten nur Agenten und Administratoren Zugriff auf Tickets."
+            },
+            "permission_email_domains": {
+              "label": "E-Mail-Domains für Berechtigungen",
+              "description": "Bei der Berechtigungssynchronisierung erhalten nur Zendesk-Benutzer Zugriff, deren E-Mail-Adresse zu einer dieser Domains gehört, z. B. `acme.com`. Verwenden Sie dies, wenn Ihr Zendesk-Konto viel mehr Benutzer (z. B. Kunden) hat als Personen, die Onyx verwenden. Leer lassen, um allen Benutzern Zugriff zu geben."
             }
           }
         },
@@ -4213,6 +4157,7 @@
         "secretAccessKey": "Geheimer {source}-Zugriffsschlüssel",
         "accountId": "{source}-Konto-ID",
         "apiToken": "API-Token",
+        "apiKey": "{source}-API-Schlüssel",
         "clientId": "{source}-Client-ID",
         "clientSecret": "{source}-Client-Secret",
         "clientToken": "{source}-Client-Token",
@@ -4272,6 +4217,7 @@
         "jiraUserEmail": "Erforderlich für Jira Cloud.",
         "lumappsServiceUser": "Der Benutzer, in dessen Namen indexiert wird.",
         "youtrackToken": "Ein permanentes Token eines YouTrack-Benutzers, der alle zu indexierenden Projekte lesen kann. Erstellen Sie es in Ihrem YouTrack-Profil unter Kontosicherheit.",
+        "dealcloudApiKey": "Der API-Schlüssel eines DealCloud-Benutzers, der alle zu indexierenden Objekte lesen kann. Aktivieren und kopieren Sie ihn im DealCloud-Profil des Benutzers unter API Key. Die Gruppe des Benutzers benötigt die Berechtigung API.",
         "azureDatalakeAccountKey": "Öffnen Sie im Azure-Portal das Speicherkonto, dann Sicherheit + Netzwerkbetrieb, dann Zugriffsschlüssel.",
         "smbDomain": "Optional. Der NetBIOS- oder DNS-Name der Active Directory-Domäne. Leer lassen für ein lokales Konto des Dateiservers.",
         "smbKerberosRealm": "Der DNS-Name der Active Directory-Domäne in Großbuchstaben, z. B. CORP.EXAMPLE.COM.",
@@ -6666,8 +6612,6 @@
         "toasts": {
           "providerEnableFailed": "Der Anbieter konnte nicht aktiviert werden: {message}",
           "providerUpdateFailed": "Der Anbieter konnte nicht aktualisiert werden: {message}",
-          "testApiKeyFailed": "Beim Testen des API-Schlüssels ist ein Fehler aufgetreten.",
-          "testCustomProviderFailed": "Beim Testen des benutzerdefinierten Anbieters ist ein Fehler aufgetreten.",
           "testProviderFailed": "Beim Testen des Anbieters ist ein Fehler aufgetreten."
         },
         "validation": {
@@ -7205,6 +7149,13 @@
     },
     "scim": {
       "card": {
+        "baseUrl": {
+          "copy": {
+            "tooltip": "SCIM-Basis-URL kopieren"
+          },
+          "description": "Geben Sie diese URL in den SCIM-Einstellungen Ihres Identitätsanbieters ein.",
+          "title": "SCIM-Basis-URL"
+        },
         "connected": {
           "label": "Verbunden"
         },
@@ -7816,10 +7767,6 @@
         "deleteFailedWithDetail": "Der API-Schlüssel konnte nicht gelöscht werden: {detail}",
         "regenerateFailed": "Der API-Schlüssel konnte nicht neu erzeugt werden.",
         "regenerateFailedWithDetail": "Der API-Schlüssel konnte nicht neu erzeugt werden: {detail}"
-      },
-      "trialNotice": {
-        "description": "Testkonten enthalten keinen Zugriff über API-Schlüssel — kaufen Sie ein kostenpflichtiges Abonnement, um diese Funktion freizuschalten.",
-        "title": "Führen Sie ein Upgrade auf einen kostenpflichtigen Tarif durch, um API-Schlüssel zu erstellen."
       }
     },
     "shared": {
@@ -8248,7 +8195,7 @@
         "button": {
           "label": "Anbieter hinzufügen"
         },
-        "gatedTooltip": "Mehrere aktivierte SSO-Anbieter sind im Business- oder Enterprise-Tarif verfügbar."
+        "gatedTooltip": "Mehrere aktivierte SSO-Anbieter sind im Enterprise-Tarif verfügbar."
       },
       "copyRedirectUri": {
         "tooltip": "Weiterleitungs-URI kopieren"
@@ -8732,10 +8679,7 @@
         "label": "Untertitel der Anmeldeseite"
       },
       "logo": {
-        "label": "Anwendungslogo",
-        "updateButton": {
-          "label": "Aktualisieren"
-        }
+        "label": "Anwendungslogo"
       },
       "logoStyle": {
         "both": {
@@ -9443,6 +9387,10 @@
           "title": "Verbinden Sie eine Suchmaschine, um die Websuche einzurichten."
         },
         "description": "Externe Suchmaschinen-API für URLs, Textausschnitte und Metadaten der Websuchergebnisse.",
+        "googlePseShutdown": {
+          "description": "Google stellt die API ein, die Google PSE verwendet. Verbinden Sie eine andere Suchmaschine und legen Sie sie als Standard fest. Serper liefert ebenfalls Google-Ergebnisse.",
+          "title": "Google PSE funktioniert ab dem 1. Januar 2027 nicht mehr"
+        },
         "selectPrompt": {
           "title": "Wählen Sie eine Suchmaschine, um die Websuche zu aktivieren."
         },
@@ -9523,7 +9471,7 @@
           "description": "Wenn deaktiviert, lehnen alle Gateway-Endpunkte Anfragen ab, vorhandene Token funktionieren nicht mehr, und der Gateway-Bereich wird in der Token-Auswahl ausgeblendet."
         }
       },
-      "tierTooltip": "Das LLM Gateway erfordert den Business- oder Enterprise-Tarif.",
+      "tierTooltip": "Das LLM Gateway erfordert den Enterprise-Tarif.",
       "scopeNote": {
         "title": "Jeder Benutzer konfiguriert sein eigenes Token und die Verbindungsdetails unter Einstellungen → Zugriff durch Drittanbieter → LLM Gateway."
       },
@@ -10498,7 +10446,9 @@
       "bulk": {
         "deleteTitle": "{count, plural, one {# Integration löschen?} other {# Integrationen löschen?}}",
         "deleted": "{count, plural, one {# Integration gelöscht} other {# Integrationen gelöscht}}",
-        "deleteFailure": "{count, plural, one {# Integration konnte nicht gelöscht werden} other {# Integrationen konnten nicht gelöscht werden}}"
+        "deleteFailure": "{count, plural, one {# Integration konnte nicht gelöscht werden} other {# Integrationen konnten nicht gelöscht werden}}",
+        "accessSaved": "{count, plural, one {Zugriff von # Integration geändert} other {Zugriff von # Integrationen geändert}}",
+        "accessFailure": "{count, plural, one {Zugriff von # Integration konnte nicht geändert werden} other {Zugriff von # Integrationen konnte nicht geändert werden}}"
       },
       "select": "{name} auswählen",
       "selectReason": {
@@ -10510,26 +10460,19 @@
         "title": "Zugriff",
         "description": "Wer in der Organisation diese Integration verbinden kann.",
         "select": "Zugriff von {name}",
+        "everyoneLevel": "Für alle",
         "saved": "Zugriff von {name} gespeichert.",
         "saveFailed": "Der Zugriff konnte nicht gespeichert werden.",
         "off": "Nur die Gruppen und Benutzer, die Sie hinzufügen, können es verbinden.",
         "available": "Mitglieder können sie verbinden.",
         "required": "Jedes Mitglied muss sie verbinden, bevor es den Chat verwenden kann.",
         "needsSetup": "Schließen Sie zuerst die Einrichtung ab.",
-        "everyone": "Zugriff",
+        "add": "Benutzer und Gruppen hinzufügen",
         "groups": {
-          "title": "Gruppen",
-          "description": "Jede Gruppe folgt der Zugriffseinstellung oben. Geben Sie einer Gruppe eine eigene Einstellung, um die Integration für ihre Mitglieder mehr oder weniger verfügbar zu machen.",
-          "empty": "Keine Gruppeneinstellungen.",
-          "add": "Gruppen hinzufügen",
-          "item": "{name} · {setting}",
           "select": "Einstellung für {name}"
         },
         "users": {
-          "title": "Benutzer",
-          "description": "Benutzer, die Sie hier hinzufügen, können sie immer verbinden.",
-          "empty": "Keine Benutzer.",
-          "add": "Benutzer hinzufügen"
+          "select": "Einstellung für {name}"
         },
         "summary": "{state}{groups, plural, =0 {} one { · # Gruppeneinstellung} other { · # Gruppeneinstellungen}}{users, plural, =0 {} one { · # Benutzer} other { · # Benutzer}}",
         "edit": "Zugriff bearbeiten",
@@ -10728,46 +10671,56 @@
         "runningCount": "{running} von {concurrency}",
         "runningTask": "{task} · {age}",
         "reserved": "{count} übernommen, nicht gestartet"
-      }
-    },
-    "sandboxStatus": {
-      "page": {
-        "description": "Zeigt, wo die Sandbox-Werkzeuge im Chat laufen und warum Chats sie nicht erhalten.",
+      },
+      "sandbox": {
+        "title": "Chat-Sandbox",
         "loadFailed": "Der Sandbox-Status konnte nicht geladen werden.",
         "refreshFailed": "Der Sandbox-Status konnte nicht aktualisiert werden",
-        "refreshFailedDescription": "Die Seite zeigt den zuletzt gelesenen Status. Sie versucht es alle 20 Sekunden erneut."
-      },
-      "summary": {
-        "toolsOffered": "Sandbox-Werkzeuge im Chat sind an",
-        "toolsOff": "Sandbox-Werkzeuge im Chat sind aus",
-        "toolsOfferedDescription": "Mindestens ein Sandbox-Knoten ist aktiv und hat die Sandbox-Vorlage.",
-        "runtime": "Laufzeit: {runtime}",
-        "template": "Vorlage: {template}",
-        "noTemplate": "Vorlage: nicht gesetzt",
-        "toolsOfferedAlwaysDescription": "Die Laufzeit ist firecracker, daher erhalten Chats die Werkzeuge immer. Eine Sandbox startet nicht, wenn kein Knoten sie bedient."
-      },
-      "reasons": {
-        "runtimeWithoutFirecracker": "Die Sandbox-Laufzeit ist nicht Firecracker. Setzen Sie die Laufzeit auf auto oder firecracker in einem Cluster mit KVM-Knoten.",
-        "templateNotConfigured": "Keine Sandbox-Vorlage ist gesetzt (SANDBOX_FC_TEMPLATE).",
-        "noRegisteredNode": "Kein Sandbox-Knoten ist registriert. Fügen Sie KVM-Knoten mit dem Label onyx.app/kvm=true hinzu.",
-        "noLiveNodeWithTemplate": "Kein aktiver Sandbox-Knoten hat die Sandbox-Vorlage. Prüfen Sie die Host-Agent-Pods und ihre Berichte.",
-        "nodeStateUnreadable": "Der Zustand der Sandbox-Knoten konnte nicht gelesen werden."
-      },
-      "nodes": {
-        "title": "Knoten",
-        "empty": "Kein Sandbox-Knoten ist registriert.",
-        "live": "Aktiv",
-        "stale": "Kein Bericht",
-        "draining": "Wird geleert",
-        "hasTemplate": "Vorlage bereit",
-        "noTemplate": "Keine Vorlage",
-        "neverReported": "Noch kein Bericht",
-        "lastReport": "Letzter Bericht vor {seconds, plural, one {# Sekunde} other {# Sekunden}}",
-        "agentVersion": "Agent-Version: {version}",
-        "vms": "{count, plural, one {# VM} other {# VMs}}",
-        "vmsOfCap": "{count, plural, one {# VM} other {# VMs}} von {cap}",
-        "templates": "Vorlagen: {templates}",
-        "noTemplates": "Keine Vorlagen"
+        "refreshFailedDescription": "Die Seite zeigt den zuletzt gelesenen Status. Sie versucht es alle 20 Sekunden erneut.",
+        "summary": {
+          "status": "Sandbox-Status",
+          "toolsOn": "Werkzeuge verfügbar",
+          "toolsOff": "Werkzeuge aus",
+          "firecrackerDescription": "Mindestens ein Sandbox-Knoten ist aktiv und hat die Sandbox-Vorlage.",
+          "firecrackerAlwaysDescription": "Die Laufzeit ist firecracker, daher erhalten Chats die Werkzeuge immer. Eine Sandbox startet nicht, wenn kein Knoten sie bedient.",
+          "containerDescription": "Neue Sandboxes laufen als Container im Cluster.",
+          "template": "Vorlage: {template}",
+          "noTemplate": "Vorlage: nicht gesetzt",
+          "runtime": "Laufzeit",
+          "backend": "Sandbox-Backend",
+          "backendFirecracker": "Firecracker-VMs",
+          "backendContainer": "Container",
+          "backendNone": "Keines",
+          "liveNodes": "Aktive Knoten",
+          "ofTotal": "von {total}",
+          "vms": "VMs auf aktiven Knoten",
+          "vmsUnreported": "{count, plural, one {# Knoten ohne Bericht} other {# Knoten ohne Bericht}}"
+        },
+        "reasons": {
+          "runtimeWithoutFirecracker": "Die Sandbox-Laufzeit ist nicht Firecracker. Setzen Sie die Laufzeit auf auto oder firecracker in einem Cluster mit KVM-Knoten.",
+          "templateNotConfigured": "Keine Sandbox-Vorlage ist gesetzt (SANDBOX_FC_TEMPLATE).",
+          "noRegisteredNode": "Kein Sandbox-Knoten ist registriert. Fügen Sie KVM-Knoten mit dem Label onyx.app/kvm=true hinzu.",
+          "noLiveNodeWithTemplate": "Kein aktiver Sandbox-Knoten hat die Sandbox-Vorlage. Prüfen Sie die Host-Agent-Pods und ihre Berichte.",
+          "nodeStateUnreadable": "Der Zustand der Sandbox-Knoten konnte nicht gelesen werden.",
+          "nodesDraining": "Jeder aktive Sandbox-Knoten mit der Vorlage wird geleert. Ein Knoten, der geleert wird, nimmt keine neuen Sandboxes an."
+        },
+        "nodes": {
+          "title": "Sandbox-Knoten",
+          "empty": "Kein Sandbox-Knoten ist registriert.",
+          "vms": "VMs",
+          "lastReport": "Letzter Bericht",
+          "copyName": "Knotennamen kopieren ({name})",
+          "live": "Aktiv",
+          "stale": "Kein Bericht",
+          "draining": "Wird geleert",
+          "hasTemplate": "Vorlage bereit",
+          "noTemplate": "Keine Vorlage",
+          "neverReported": "Noch kein Bericht",
+          "agentVersion": "Agent-Version: {version}",
+          "ofCap": "von {cap}",
+          "templates": "Vorlagen: {templates}",
+          "noTemplates": "Keine Vorlagen"
+        }
       }
     },
     "skillPublishing": {
@@ -11195,9 +11148,6 @@
             "label": "Eigentümer"
           }
         },
-        "publicPermissionMenu": {
-          "ariaLabel": "Organisationsberechtigung ändern"
-        },
         "row": {
           "updateAccess": {
             "ariaLabel": "Zugriff für {name} aktualisieren"
@@ -11229,6 +11179,13 @@
         },
         "ownerOption": {
           "disabledTooltip": "Die Freigabe für den Eigentümer kann nicht aufgehoben werden."
+        },
+        "scopeDescription": {
+          "private": "Nur Personen mit Zugriff können ihn verwenden.",
+          "public": "Alle in der Organisation können diesen Agenten verwenden."
+        },
+        "organizationAccess": {
+          "title": "Alle in der Organisation"
         }
       },
       "viewer": {
@@ -11690,7 +11647,7 @@
       },
       "longTerm": {
         "company": {
-          "description": "Business oder Enterprise, sprechen Sie mit uns",
+          "description": "Enterprise, sprechen Sie mit uns",
           "title": "Onyx für Ihr Unternehmen"
         },
         "compare": {
@@ -12293,6 +12250,9 @@
         },
         "approvalExpired": {
           "text": "Der geplante Lauf wurde beendet, weil niemand die Genehmigungsanfrage rechtzeitig beantwortet hat."
+        },
+        "contextCompacted": {
+          "text": "Kontext komprimiert"
         }
       },
       "callout": {
@@ -13425,14 +13385,8 @@
           "groupSuggestion": {
             "description": "Gruppe"
           },
-          "permissionMenu": {
-            "ariaLabel": "Vorgemerkte Berechtigung auswählen"
-          },
           "searchInput": {
             "placeholder": "Benutzer, Gruppen und Konten hinzufügen"
-          },
-          "sharedTag": {
-            "label": "Geteilt"
           }
         },
         "cancelButton": {
@@ -13505,6 +13459,9 @@
           "trailingButton": {
             "tooltip": "Eigentum übertragen"
           }
+        },
+        "generalAccess": {
+          "title": "Allgemeiner Zugriff"
         }
       },
       "unsavedChanges": {
@@ -14346,9 +14303,9 @@
       },
       "paymentReminder": {
         "billingButton": {
-          "label": "Zahlungsinformationen aktualisieren"
+          "label": "Tarife & Abrechnung anzeigen"
         },
-        "text": "**Warnung:** Ihr Testzeitraum endet in weniger als 5 Tagen und es wurde keine Zahlungsmethode hinzugefügt."
+        "text": "**Warnung:** Ihr Testzeitraum endet in weniger als 5 Tagen. Wenden Sie sich an den Vertrieb, um Ihren Arbeitsbereich zu behalten."
       }
     },
     "agentAvatar": {
@@ -14456,17 +14413,8 @@
       }
     },
     "documentDisplay": {
-      "contextDocs": {
-        "text": "{count, plural, one {# Kontextdokument} other {# Kontextdokumente}}"
-      },
       "openDocument": {
         "ariaLabel": "Dokument öffnen: {title}"
-      },
-      "question": {
-        "title": "Frage"
-      },
-      "subqueries": {
-        "text": "{count, plural, one {# Teilabfrage} other {# Teilabfragen}}"
       },
       "updated": {
         "text": "Aktualisiert am {date}"
@@ -14497,7 +14445,7 @@
     "errorPages": {
       "accessRestricted": {
         "billingAdminHint": {
-          "text": "Wenn Sie der Administrator sind, besuchen Sie bitte die Seite <billingLink>Admin-Abrechnung</billingLink>, um Ihre Lizenz zu {hadLicense, select, true {verlängern} other {aktivieren}}, registrieren Sie sich über Stripe oder wenden Sie sich an <supportLink>support@onyx.app</supportLink> für Unterstützung bei der Abrechnung."
+          "text": "Wenn Sie der Administrator sind, besuchen Sie bitte die Seite <billingLink>Admin-Abrechnung</billingLink>, um Ihre Lizenz zu {hadLicense, select, true {verlängern} other {aktivieren}}, kontaktieren Sie den Vertrieb, um eine Lizenz zu erhalten, oder wenden Sie sich an <supportLink>support@onyx.app</supportLink> für Unterstützung bei der Abrechnung."
         },
         "downgradeButton": {
           "label": "Auf Community herabstufen"
@@ -14544,6 +14492,15 @@
         },
         "updatePayment": {
           "description": "Um Ihren Zugriff wiederherzustellen und die leistungsstarken Funktionen von {appName} weiter zu nutzen, aktualisieren Sie bitte Ihre Zahlungsinformationen."
+        },
+        "contactSalesButton": {
+          "label": "Vertrieb kontaktieren"
+        },
+        "contactAdmin": {
+          "description": "Bitten Sie Ihren Workspace-Administrator, den Zugriff auf {appName} wiederherzustellen."
+        },
+        "contactSales": {
+          "description": "Um {appName} weiter zu nutzen, wenden Sie sich bitte an unser Vertriebsteam, um ein Abonnement einzurichten."
         }
       },
       "configError": {
@@ -14846,10 +14803,6 @@
       "free": {
         "title": "Free-Tarif"
       },
-      "business": {
-        "title": "Business-Tarif",
-        "tooltip": "Diese Funktion ist nur in der [Business- oder Enterprise-Version von Onyx](/admin/billing) verfügbar."
-      },
       "enterprise": {
         "title": "Enterprise-Tarif",
         "tooltip": "Diese Funktion ist nur in der [Enterprise-Version von Onyx](/admin/billing) verfügbar."
@@ -14981,7 +14934,6 @@
       "url": "https://",
       "azure": {
         "endpoint": "https://ihre-ressource.services.ai.azure.com",
-        "imageGenerationsUrl": "https://ihre-ressource.cognitiveservices.azure.com/openai/deployments/bereitstellungsname/images/generations?api-version=2025-01-01-preview",
         "embeddingsUrl": "https://ihr_ressourcenname.openai.azure.com/openai/v1/embeddings",
         "speechEndpoint": "https://ihre_ressourcenregion.tts.speech.microsoft.com/"
       },
@@ -14997,8 +14949,7 @@
         "apiBase": "http://localhost:8000/v1"
       },
       "vertexAi": {
-        "projectId": "mein-vertex-projekt",
-        "location": "global"
+        "projectId": "mein-vertex-projekt"
       }
     },
     "languageSelect": {
@@ -15694,11 +15645,25 @@
       "select": "Datei auswählen"
     },
     "inputImage": {
-      "alt": "Bild",
-      "dropRejected": "Datei abgelehnt",
+      "upload": "Bild hochladen",
       "edit": "Bild bearbeiten",
+      "editButton": "Bearbeiten",
+      "replace": "Bild ersetzen",
       "remove": "Bild entfernen",
-      "upload": "Bild hochladen"
+      "options": "Bildoptionen",
+      "invalidType": "Wählen Sie ein PNG-, JPEG- oder WebP-Bild.",
+      "tooLarge": "Wählen Sie ein Bild mit höchstens 10 MB.",
+      "loadFailed": "Das Bild konnte nicht geöffnet werden. Versuchen Sie es erneut.",
+      "saveFailed": "Das Bild konnte nicht gespeichert werden. Versuchen Sie es erneut.",
+      "cropTitle": "Bild zuschneiden",
+      "cropDescription": "Ziehen Sie das Bild oder verwenden Sie die Pfeiltasten, um es zu verschieben. Zoomen Sie mit dem Schieberegler oder durch Scrollen.",
+      "cropArea": "Zuschneidebereich",
+      "zoom": "Zoom",
+      "zoomIn": "Vergrößern",
+      "zoomOut": "Verkleinern",
+      "reset": "Zurücksetzen",
+      "cancel": "Abbrechen",
+      "save": "Speichern"
     },
     "keyValue": {
       "addLine": "Zeile hinzufügen",
@@ -15885,10 +15850,6 @@
         "copyButton": "Token kopieren",
         "description": "Speichern Sie dieses Token, bevor Sie fortfahren. Es wird nicht erneut angezeigt.",
         "title": "Zugriffstoken"
-      },
-      "upsell": {
-        "description": "Zugriffstoken erfordern ein aktives kostenpflichtiges Abonnement.",
-        "upgradeButton": "Tarif upgraden"
       }
     },
     "appearance": {
@@ -16198,10 +16159,6 @@
         }
       },
       "photo": {
-        "errors": {
-          "tooLarge": "Wählen Sie ein Bild mit höchstens 10 MB.",
-          "invalidType": "Wählen Sie ein PNG-, JPEG- oder WebP-Bild."
-        },
         "description": "PNG, JPEG oder WebP, bis zu 10 MB.",
         "toasts": {
           "updateFailed": "Ihr Profilfoto konnte nicht aktualisiert werden. Versuchen Sie es erneut."
@@ -16212,40 +16169,6 @@
         },
         "uploadButton": {
           "ariaLabel": "Profilbild hochladen"
-        },
-        "menu": {
-          "label": "Profilbild-Optionen",
-          "replace": {
-            "label": "Bild ersetzen"
-          },
-          "remove": {
-            "label": "Entfernen"
-          }
-        },
-        "cropModal": {
-          "title": "Bild zuschneiden",
-          "description": "Ziehen Sie das Bild oder verwenden Sie die Pfeiltasten, um es zu verschieben. Zoomen Sie mit dem Schieberegler oder durch Scrollen.",
-          "area": {
-            "ariaLabel": "Zuschneidebereich"
-          },
-          "zoom": {
-            "ariaLabel": "Zoom"
-          },
-          "zoomIn": {
-            "ariaLabel": "Vergrößern"
-          },
-          "zoomOut": {
-            "ariaLabel": "Verkleinern"
-          },
-          "reset": {
-            "label": "Zurücksetzen"
-          },
-          "cancel": {
-            "label": "Abbrechen"
-          },
-          "save": {
-            "label": "Speichern"
-          }
         }
       },
       "preferredName": {
@@ -16470,9 +16393,6 @@
         },
         "serviceStatus": {
           "label": "Dienststatus"
-        },
-        "sandboxStatus": {
-          "label": "Sandbox-Status"
         },
         "aiProviders": {
           "label": "KI-Anbieter"
@@ -16853,9 +16773,9 @@
         },
         "header": {
           "transferTitle": "*{name}* übertragen",
-          "title": "{name} teilen",
-          "moveTitle": "{name} in Ihre Organisation verschieben",
-          "requestTitle": "{name} für Ihre Organisation anfragen"
+          "title": "*{name}* teilen",
+          "moveTitle": "*{name}* in Ihre Organisation verschieben",
+          "requestTitle": "*{name}* für Ihre Organisation anfragen"
         },
         "loading": {
           "message": "Freigabedetails werden geladen..."
@@ -16900,7 +16820,6 @@
         "accessTitle": "Wer hat Zugriff",
         "peopleTitle": "Personen mit Zugriff",
         "published": {
-          "title": "Organisation",
           "description": "Veröffentlicht. Jeder in der Organisation kann diesen Skill verwenden.",
           "reviewDescription": "Alle in der Organisation können diesen Skill nutzen, sobald ein Admin ihn genehmigt.",
           "draftDescription": "Nach der Veröffentlichung können alle in der Organisation diesen Skill verwenden."
@@ -16932,12 +16851,10 @@
           "remove": "{name} entfernen",
           "settingOnly": "Nur Gruppeneinstellung",
           "section": "Installation für {name}",
-          "sameAsEveryone": "Wie für alle"
+          "sameAsEveryone": "Wie für alle",
+          "installSummary": "Installation: {setting}"
         },
         "plugin": {
-          "installation": {
-            "description": "Wählen Sie, wie dieses Plugin für alle mit Zugriff installiert wird."
-          },
           "published": {
             "description": "Veröffentlicht. Alle in der Organisation können dieses Plugin verwenden.",
             "reviewDescription": "Alle in der Organisation können dieses Plugin nutzen, sobald ein Admin es genehmigt.",
@@ -16952,13 +16869,15 @@
           },
           "publishOff": {
             "description": "Ein Admin hat das Veröffentlichen in der Organisation deaktiviert. Bitten Sie einen Admin, dieses Plugin zu veröffentlichen."
+          },
+          "installation": {
+            "description": "Wählen Sie, wie dieses Plugin für alle mit Zugriff installiert wird."
           }
         },
         "groupsLoadFailed": "Onyx konnte Ihre Gruppen nicht laden, daher können Gruppenfreigaben nicht geändert werden.",
         "retry": "Erneut versuchen",
         "publishActionLoadFailed": "Onyx konnte nicht prüfen, was eine Veröffentlichung bewirkt, daher kann dieser Skill noch nicht veröffentlicht werden.",
         "groupSharesLocked": "Dieser Skill ist für eine Gruppe freigegeben, die Sie nicht verwalten. Daher können Sie die Gruppenfreigaben nicht ändern. Fragen Sie einen organisationsweiten Skill-Manager.",
-        "generalAccessTitle": "Allgemeiner Zugriff",
         "privateDescription": "Nur Personen mit Zugriff können es verwenden.",
         "pendingReview": {
           "title": "Wartet auf Prüfung durch einen Admin",
@@ -17134,7 +17053,9 @@
       "shareTitle": "{count, plural, one {Zugriff für # Skill aktualisieren} other {Zugriff für # Skills aktualisieren}}",
       "shareDescription": "Diese Änderungen auf jeden ausgewählten Skill anwenden. Nicht geänderte Einstellungen behalten ihre aktuellen Werte.",
       "unchanged": "Unverändert lassen",
+      "keepDescription": "Jedes behält seinen aktuellen Zugriff.",
       "everyone": "Alle in der Organisation",
+      "everyoneDescription": "Nach dem Anwenden können alle sie verwenden.",
       "addAccessDescription": "Diese Personen und Gruppen zu jedem ausgewählten Skill hinzufügen. Aufgeführte Personen und Gruppen erhalten die gewählte Berechtigung. Alle anderen behalten ihren bisherigen Zugriff.",
       "apply": "{count, plural, one {Auf # Skill anwenden} other {Auf # Skills anwenden}}",
       "moreActions": "Weitere Aktionen",

@@ -48,6 +48,7 @@ const AUTH_CONFIG: AuthConfigResponse = {
   oauth_enabled: false,
   password_auth_enabled: true,
   magic_link_enabled: false,
+  email_configured: false,
   is_playground: false,
   signup_code_required: false,
   sso_providers: [],
