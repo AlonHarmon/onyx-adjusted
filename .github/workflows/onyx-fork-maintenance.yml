@@ -46,8 +46,23 @@ jobs:
           git fetch --no-tags https://github.com/onyx-dot-app/onyx.git main
           base_revision="$(git rev-parse HEAD)"
           if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
-            git merge --no-edit --no-commit FETCH_HEAD
+            # Workflow files are restored from base below, so conflicts
+            # confined to .github/workflows are expected and resolvable.
+            # Any other conflict still fails the sync for manual resolution.
+            if ! git merge --no-edit --no-commit FETCH_HEAD; then
+              conflicts="$(git diff --name-only --diff-filter=U)"
+              echo "Merge conflicts:"; echo "$conflicts"
+              if echo "$conflicts" | grep -qv '^\.github/workflows/'; then
+                echo "Non-workflow conflicts require manual resolution"
+                exit 1
+              fi
+            fi
             git restore --source="$base_revision" --staged --worktree .github/workflows
+            if git diff --name-only --diff-filter=U | grep -q .; then
+              echo "Unresolved conflicts remain after workflow restore"
+              git diff --name-only --diff-filter=U
+              exit 1
+            fi
             git commit --no-edit
           fi
           for f in backend/Dockerfile backend/Dockerfile.model_server web/Dockerfile deployment/docker_compose/docker-compose.yml; do test -s "$f"; done
